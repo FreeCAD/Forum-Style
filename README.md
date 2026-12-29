@@ -1,43 +1,65 @@
 # Forum-Style
 
-The phpBB styles and shared static assets for the FreeCAD forum at https://forum.freecad.org.
+The [Discourse][discourse] theme of the FreeCAD forum at https://forum.freecad.org.
 
 ## Layout
 
-This repo is laid out so that it matches as closely as possible the actual on-disk deployment needed for [phpBB][phpbb] (the software running the forum).
+| Path | Contents |
+|---|---|
+| `about.json` | the theme's name and metadata, its two color palettes, the components it uses, its font files and its site settings |
+| `common/common.scss` | the theme's styles, for desktop and mobile: headings in Evolventa |
+| `assets/` | the Evolventa font files |
 
-| Path | Deployed as | Contents |
-|---|---|---|
-| `styles/freecad/` | `styles/freecad/` in the phpBB root | the `FreeCAD` style (light), child of `prosilver` |
-| `styles/freecad-dark/` | `styles/freecad-dark/` in the phpBB root | the `FreeCAD-Dark` style, child of `prosilver` |
-| `freecad-assets/` | `freecad-assets/` in the phpBB root, served at `/freecad-assets/` | Bootstrap 3.3.5 CSS and JS, the site fonts, `freecad.css`, and the favicons, shared by both styles |
+Discourse decides what each file is for by its path: see [Structure of themes and theme components][structure].
 
-`deploy/deploy-forum-style.sh` is the server-side deployment script and `.github/workflows/deploy.yaml` the workflow that runs it; neither is deployed to the forum. The server runs an installed copy of the script, which an administrator updates by hand when it changes here.
+The logos and the favicon are not part of the theme. They are uploaded in Discourse's admin pages.
+
+## Components
+
+The theme uses two of Discourse's own theme components, listed in `about.json` by the address of their repositories. Their code is not copied here.
+
+- [Brand Header][brand-header]: the bar of links above the forum's header.
+- [Density Toggle][density-toggle]: the menu for choosing the default, cozy or compact layout.
+
+Discourse links the listed components when the theme is first installed, using the copy it already has if it was installed from the same address. Adding a component to `about.json` later does not add it to an installed theme: an admin does that in the admin pages.
+
+A component's settings are kept in Discourse, not in this repository, and are changed in the admin pages. Density Toggle has none. Brand Header's are:
+
+| Setting | Value |
+|---|---|
+| `brand_name` | `freecad.org` |
+| `website_url` | `https://freecad.org` |
+| `links` | the links below, in this order |
+
+| Link text | URL |
+|---|---|
+| User Docs | https://wiki.freecad.org |
+| Dev Docs | https://www.freecad.org/dev/ |
+| Donate | https://www.freecad.org/donate/ |
+| Swag | https://shop.freecad.org |
+| Source Code | https://github.com/FreeCAD/FreeCAD |
+
+Its other settings have their default values.
 
 ## Making Changes
 
-Please submit changes as normal pull requests to this repo. Changes reach the forum only when a project Maintainer or forums manager explicitly runs the deployment workflow. There is (currently) no staging or test server available, all changes go directly to the live forum.
+Please submit changes as normal pull requests to this repo. Merging one does not change the forum by itself: the change arrives when a forum admin updates the theme in Discourse's admin pages, or when the forum's software is next rebuilt, if automatic updates are on for the theme.
 
-## Icons
+Make changes here rather than in Discourse's admin pages, where an update could overwrite them. Three things behave differently:
 
-Both styles draw their icons with Font Awesome 4.7, which phpBB itself ships (`assets/css/font-awesome.min.css`) and the headers load through `{T_FONT_AWESOME_LINK}`; it is not part of this repository.
+- **Colors** are changed in `about.json`, as six-digit hex values without the `#`. Discourse ignores the three-digit form and uses its default color instead.
+- **`theme_site_settings`** apply only when the forum has no value for that setting in this theme. After the first installation they are changed in the admin pages.
+- **Which palettes are used** for light and dark mode is chosen in the admin pages.
 
 ## License
 
-The repository as a whole is distributed under the GNU General Public License, version 2 (see [LICENSE](LICENSE)), the license of the phpBB templates the styles derive from. It includes third-party components under their own licenses:
+The repository as a whole is distributed under the GNU General Public License, version 2 (see [LICENSE](LICENSE)). It includes a third-party component under its own license:
 
 | Component | Path | License |
 |---|---|---|
-| phpBB `prosilver`-derived templates and theme | `styles/*/template/`, `styles/*/theme/` | GPL-2.0 ([phpBB][phpbb]) |
-| Elegance style by Vjacheslav Trushkin, on which both styles are based | `styles/*/` | BSD-2-Clause, © 2015 Vjacheslav Trushkin; see `styles/*/license.txt` |
-| FreeCAD's changes and additions to both styles (by Yorik van Havre and others), including `styles/freecad-dark/theme/freecad.css` | `styles/*/` | previously published under the LGPL-2.1 in [FreeCAD-Homepage][homepage]; distributed here under the GPL-2.0, as section 3 of the LGPL-2.1 permits |
-| Bootstrap 3.3.5 | `freecad-assets/css/bootstrap-3.3.5.min.css`, `freecad-assets/js/bootstrap-3.3.5.min.js` | MIT, © 2011-2015 Twitter, Inc.; see `freecad-assets/LICENSE-Bootstrap.txt` |
-| GLYPHICONS Halflings font, as included in Bootstrap 3.3.5 | `freecad-assets/fonts/glyphicons-halflings-regular.*` | © 2014 Jan Kovařík; made available by its author for Bootstrap free of cost, under Bootstrap's license |
-| Fira Sans | `freecad-assets/fonts/FiraSans-Regular.*` | SIL OFL 1.1, © 2012-2014 The Mozilla Foundation and Telefonica S.A.; see `freecad-assets/fonts/OFL.txt` |
-| Evolventa | `freecad-assets/fonts/Evolventa-*` | © 2016 Alex I. Kuznetsov, under the GPL-2.0 or the LaTeX Project Public License 1.3c or later at the recipient's choice; distributed here under the GPL-2.0 ([LICENSE](LICENSE)). Contains URW Gothic L, released by URW++ Design and Development GmbH |
-| `freecad.css`, from [FreeCAD-Homepage][homepage] | `freecad-assets/css/freecad.css` | LGPL-2.1 (the FreeCAD-Homepage license) |
-| FreeCAD wordmark and favicons, from the FPA's official logo kit | `styles/*/theme/images/FreeCAD-wordmark-light.svg`, `freecad-assets/images/` | The FreeCAD logo is a registered trademark of the FreeCAD project association AISBL, used here for an official FPA project as described in the [FreeCAD brand guidelines][brand]. Not covered by the repository's GPL-2.0 license. |
+| Evolventa | `assets/evolventa-*.woff2` | © 2016 Alex I. Kuznetsov, under the GPL-2.0 or the LaTeX Project Public License 1.3c or later at the recipient's choice; distributed here under the GPL-2.0 ([LICENSE](LICENSE)). Contains URW Gothic L, released by URW++ Design and Development GmbH |
 
-[phpbb]: https://www.phpbb.com/
-[homepage]: https://github.com/FreeCAD/FreeCAD-Homepage
-[brand]: https://fpa.freecad.org/handbook/process/logo.html
+[discourse]: https://www.discourse.org/
+[structure]: https://meta.discourse.org/t/structure-of-themes-and-theme-components/60848
+[brand-header]: https://github.com/discourse/discourse-brand-header
+[density-toggle]: https://github.com/discourse/density-toggle
