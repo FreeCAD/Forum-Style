@@ -1,0 +1,50 @@
+{
+  "name": "FreeCAD",
+  "component": false,
+  "authors": "The FreeCAD project",
+  "about_url": "https://github.com/FreeCAD/Forum-Style",
+  "license_url": "https://github.com/FreeCAD/Forum-Style/blob/main/LICENSE",
+  "theme_version": "1.0.0",
+  "components": [
+    "https://github.com/discourse/discourse-brand-header",
+    "https://github.com/discourse/density-toggle"
+  ],
+  "assets": {
+    "evolventa-regular": "assets/evolventa-regular.woff2",
+    "evolventa-bold": "assets/evolventa-bold.woff2"
+  },
+  "theme_site_settings": {
+    "enable_welcome_banner": true,
+    "search_experience": "search_field"
+  },
+  "color_schemes": {
+    "FreeCAD Light": {
+      "primary": "212529",
+      "secondary": "ffffff",
+      "tertiary": "2272c4",
+      "quaternary": "ff585d",
+      "header_background": "ffffff",
+      "header_primary": "212529",
+      "highlight": "fff3bf",
+      "selected": "e2eefa",
+      "hover": "f1f3f5",
+      "danger": "cb333b",
+      "success": "198754",
+      "love": "ff585d"
+    },
+    "FreeCAD Dark": {
+      "primary": "e9ecef",
+      "secondary": "212529",
+      "tertiary": "5199e1",
+      "quaternary": "ff585d",
+      "header_background": "181b1e",
+      "header_primary": "e9ecef",
+      "highlight": "594a1a",
+      "selected": "283c51",
+      "hover": "2c3136",
+      "danger": "ff585d",
+      "success": "3dbe7a",
+      "love": "ff585d"
+    }
+  }
+}
